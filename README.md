@@ -75,37 +75,6 @@ python main.py
 - Embeddings are saved to `embeddings/<name>.npy` and loaded at runtime.
 - Matching uses cosine similarity (or Euclidean distance in `main.py`). You can tune thresholds in the source files (`MATCH_THRESHOLD`, etc.).
 
-## Pushing this project to GitHub (if you want to create a repo)
-
-If this folder is not yet a git repository (no `.git`), you can initialize it and push to GitHub. **Only do this if you understand whether the remote already contains commits**. If your remote repo is empty, these commands will push your code as `main`:
-
-```powershell
-cd 'C:\path\to\project'  # adjust as needed
-git init
-git add -A
-git commit -m "Initial import: face-recognition"
-git branch -M main
-git remote add origin https://github.com/Mohana-Sree/face-recognition.git
-git push -u origin main
-```
-
-If the remote already has commits, it's safer to clone the remote and copy files into the clone to preserve history:
-
-```powershell
-cd ..
-git clone https://github.com/Mohana-Sree/face-recognition.git repo-clone
-# copy your project files into repo-clone (do not copy an existing .git folder)
-robocopy .\face-recognition-main .\repo-clone /E /XD .git
-cd repo-clone
-git add -A
-git commit -m "Import local project files"
-git push
-```
-
-Authentication:
-- For HTTPS push, create a GitHub Personal Access Token (PAT) and use it as the password when prompted, or enable `manager-core` credential helper.
-- Alternatively configure SSH keys and use the `git@github.com:...` remote.
-
 ## Troubleshooting
 
 - "not a git repository": You are in a folder without a `.git` directory. See the `git init` instructions above.
